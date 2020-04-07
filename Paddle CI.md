@@ -1,23 +1,4 @@
-当你提交一个PR`(Pull_Request)`，你的PR需要经过哪些CI`(Continuous Integration)`。
-
-```mermaid
-graph LR
-A("PR(test=develop)")-->B(Linux)
-A --> C(Mac)
-A --> D(Windows)
-A --> E(Licese/CLA)  
-A --> F(Travis-CI)  
-B --> PR_CI_CPU_Py2
-B --> PR_CI_CPU_Py2_GCC8
-B --> PR_CI_Py3
-B --> PR_CI_Inference
-B --> PR_CI_Coverage
-C --> MAC_PR_CI
-C --> MAC_PR_CI_python35
-D --> PR_Windows_CI
-```
-
-如上图所示，提交一个`PR`，主要需要通过三个端`（Linux/Mac/Windows）`的编译与单测，以及还需要签署CLA协议，通过Travis-CI的代码风格检测，下面对每条`CI`进行简单介绍。
+当你提交一个PR`(Pull_Request)`，你的PR需要经过哪些CI`(Continuous Integration)`。c如上图所示，提交一个`PR`，主要需要通过三个端`（Linux/Mac/Windows）`的编译与单测，以及还需要签署CLA协议，通过Travis-CI的代码风格检测，下面对每条`CI`进行简单介绍。
 
 ### CLA
 
