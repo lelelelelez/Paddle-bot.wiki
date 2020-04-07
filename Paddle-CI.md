@@ -25,12 +25,7 @@ CI平均耗时：15min
 
 此CI会经过以下流程：
 
-```mermaid
-graph TB
-A(编译Develop分支)-->B("1⃣️生成api_dev.spec(dev分支的API列表)") --> C("编译当前PR分支") 
-C --> D("验证单测") --> E("2⃣️生成api_pr.spec(PR分支的API列表)") --> F("1⃣️2⃣️增量API的英文文档检测规范性") --> G("API/OP修改需要TPM approval") 
-
-```
+![](https://raw.githubusercontent.com/wiki/lelelelelez/Paddle-bot/image/PR_CI_CPU_Py2.png)
 
 #### PR_CI_GPU_Py2_GCC8
 
@@ -46,10 +41,7 @@ CI平均耗时：35min
 
 此CI会经过以下流程：
 
-```mermaid
-graph TB
-A(GPU上编译PR分支)
-```
+![](https://raw.githubusercontent.com/wiki/lelelelelez/Paddle-bot/image/PR_CI_GPU_Py2_GCC8.png)
 
 #### PR_CI_Py3
 
@@ -65,10 +57,7 @@ CI平均耗时：70min
 
 此CI会经过以下流程：
 
-```mermaid
-graph TB
-A(GPU上编译PR分支的py35的版本) --> B("运行单测：单卡case;2卡case;4/8卡case")
-```
+![](https://raw.githubusercontent.com/wiki/lelelelelez/Paddle-bot/image/PR_CI_Py3.png)
 
 #### PR_CI_Inference
 
@@ -80,12 +69,7 @@ A(GPU上编译PR分支的py35的版本) --> B("运行单测：单卡case;2卡cas
 
 此CI会经过以下流程：
 
-```mermaid
-graph TB
-A("编译,生成预测库与训练库")-->B("Testing fluid library for inference")
-B --> C("Testing fluid library for training")
-
-```
+![](https://raw.githubusercontent.com/wiki/lelelelelez/Paddle-bot/image/PR_CI_inference.png)
 
 #### PR_CI_Coverage
 
@@ -99,12 +83,7 @@ CI平均耗时：100min
 
 执行脚本：`paddle/scripts/paddle_build.sh cicheck_coverage`
 
-```mermaid
-graph TB
-A("第一次对UT进行check approval") --> B("编译当前PR的GPU版本") --> C("运行单测:单卡case,2卡case,4/8卡case")
-C --> D("获取覆盖率：增量/全量") --> F("1⃣️生成当前PR的UT列表") --> G("再次编译develop分支的gpu版本")
-G --> H("2⃣️生成dev分支的UT列表") --> I("1⃣️2⃣️做diff,并做第二次的check approval")
-```
+![](https://raw.githubusercontent.com/wiki/lelelelelez/Paddle-bot/image/PR_CI_Coverage.png)
 
 ### MAC
 
@@ -120,10 +99,7 @@ CI平均耗时：30min
 
 执行脚本：`paddle/scripts/paddle_build.sh maccheck`
 
-```mermaid
-graph TB
-A("编译Mac版本") --> B("根据不同的python版本安装不同的paddle") --> C("运行单测")
-```
+![](https://raw.githubusercontent.com/wiki/lelelelelez/Paddle-bot/image/Mac_PR_CI.png)
 
 #### MAC_PR_CI_python35
 
@@ -137,12 +113,7 @@ CI平均耗时：30min
 
 执行脚本：`paddle/scripts/paddle_build.sh maccheck_py35`
 
-```mermaid
-graph TB
-B("编译当前PR的MAC版本") --> C("根据不同的版本python安装paddle")
-C --> D(运行单测) --> F("1⃣️生成当前PR的UT列表") --> G("再次编译develop分支")
-G --> H("2⃣️生成dev分支的UT列表") --> I("1⃣️2⃣️做diff,并做check approval")
-```
+![](https://raw.githubusercontent.com/wiki/lelelelelez/Paddle-bot/image/Mac_PR_CI_python35.png)
 
 ### Windows
 
@@ -156,11 +127,7 @@ CI平均耗时：35min
 
 触发条件：`test=develop`
 
-```mermaid
-graph TB
-A("清理环境并配置环境") --> B("编译当前PR的Windows版本") --> C("whl测试")
-C --> D(运行单测) --> E("Testing fluid library for inference") --> F("1⃣️生成当前PR的UT列表") 
-F --> G("再次编译develop分支") --> H("2⃣️生成dev分支的UT列表") --> I("1⃣️2⃣️做diff,并做check approval") 
-I --> J("再次清理环境")
-```
+![](https://raw.githubusercontent.com/wiki/lelelelelez/Paddle-bot/image/PR_Windows_CI.png)
+
+
 
