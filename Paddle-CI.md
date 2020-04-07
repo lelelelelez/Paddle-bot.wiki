@@ -1,5 +1,6 @@
 当你提交一个PR`(Pull_Request)`，你的PR需要经过哪些CI`(Continuous Integration)`。c如上图所示，提交一个`PR`，主要需要通过三个端`（Linux/Mac/Windows）`的编译与单测，以及还需要签署CLA协议，通过Travis-CI的代码风格检测，下面对每条`CI`进行简单介绍。
 
+![](https://raw.githubusercontent.com/wiki/lelelelelez/Paddle-bot/image/PR_CI.png)
 ### CLA
 
 贡献者许可证协议`Contributor License Agreements `是指当你要给Paddle贡献代码的时候，需要签署的一个协议。如果不签署那么贡献者发给 Paddle 项目的修改，即`PR`会被 Github 标志为不可被接受，签署了之后，这个`PR`就是可以在 review 之后被接受了。
